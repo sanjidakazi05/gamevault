@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import { useShallow } from 'zustand/react/shallow'
 
 export type Theme = 'light' | 'dark'
 export type Density = 'compact' | 'comfortable'
@@ -31,6 +32,20 @@ export const useUiStore = create<UiState>()(
     },
   ),
 )
+
+// Stretch (+3): object-slice selector guarded by useShallow.
+//
+// The trap: a selector that returns a fresh object — `(s) => ({ theme, density })`
+// — produces a NEW reference on every store update. React sees a changed
+// reference and re-renders, which selects again, which returns another new
+// object… an infinite re-render loop (or at least a render on every unrelated
+// state change). useShallow does a shallow key/value comparison so the
+// component only re-renders when theme or density actually change.
+export function usePreferences() {
+  return useUiStore(
+    useShallow((s) => ({ theme: s.theme, density: s.density })),
+  )
+}
 
 // Density → spacing tokens, kept in one place so the whole app scales together.
 // Literal class strings so Tailwind's scanner keeps them in the build.

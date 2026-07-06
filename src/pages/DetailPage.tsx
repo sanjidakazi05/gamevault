@@ -11,6 +11,7 @@ import StatusBadge from '../components/StatusBadge'
 import RatingStars from '../components/RatingStars'
 import StateMessage from '../components/StateMessage'
 import Spinner from '../components/Spinner'
+import MoreLikeThis from '../components/MoreLikeThis'
 
 const backLink = (
   <Link
@@ -192,6 +193,8 @@ export default function DetailPage() {
           )}
         </div>
       </section>
+
+      <MoreLikeThis item={item} />
     </article>
   )
 }

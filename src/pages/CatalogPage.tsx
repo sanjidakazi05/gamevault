@@ -5,7 +5,9 @@ import { isStatus, STATUS_LABELS } from '../types'
 import SearchBar from '../components/SearchBar'
 import ItemCard from '../components/ItemCard'
 import StateMessage from '../components/StateMessage'
+import OwnerFilter from '../components/OwnerFilter'
 import { densityTokens, useUiStore } from '../store/uiStore'
+import { isOwner, ownerForItem } from '../lib/owners'
 
 const gridCols = 'grid sm:grid-cols-2 lg:grid-cols-3'
 
@@ -28,6 +30,7 @@ export default function CatalogPage() {
   const { status } = useParams()
   const [searchParams] = useSearchParams()
   const q = searchParams.get('q') ?? ''
+  const owner = searchParams.get('owner') ?? ''
 
   const { data, isLoading, isError, error } = useItems()
 
@@ -51,9 +54,11 @@ export default function CatalogPage() {
     return data.filter((item) => {
       const statusOk = !status || item.status === status
       const queryOk = !query || item.title.toLowerCase().includes(query)
-      return statusOk && queryOk
+      const ownerOk =
+        !owner || (isOwner(owner) && ownerForItem(item.id) === owner)
+      return statusOk && queryOk && ownerOk
     })
-  }, [data, status, q])
+  }, [data, status, q, owner])
 
   return (
     <section className="space-y-5">
@@ -64,6 +69,7 @@ export default function CatalogPage() {
             <p className="text-sm text-slate-500 dark:text-slate-400">
               {visible.length} {visible.length === 1 ? 'game' : 'games'}
               {q && ` matching “${q}”`}
+              {owner && isOwner(owner) && ` on ${owner}’s shelf`}
             </p>
           )}
         </div>
@@ -71,6 +77,8 @@ export default function CatalogPage() {
           <SearchBar />
         </div>
       </div>
+
+      <OwnerFilter />
 
       {unknownList ? (
         <StateMessage

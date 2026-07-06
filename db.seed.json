@@ -1,0 +1,244 @@
+{
+  "items": [
+    {
+      "id": 1,
+      "title": "Elden Ring",
+      "creator": "FromSoftware",
+      "year": 2022,
+      "genre": "Action RPG",
+      "status": "done",
+      "rating": 5,
+      "note": "Malenia nearly broke me, but worth every death."
+    },
+    {
+      "id": 2,
+      "title": "The Witcher 3: Wild Hunt",
+      "creator": "CD Projekt Red",
+      "year": 2015,
+      "genre": "Action RPG",
+      "status": "done",
+      "rating": 5,
+      "note": "Best side quests ever written in a game."
+    },
+    {
+      "id": 3,
+      "title": "Hades",
+      "creator": "Supergiant Games",
+      "year": 2020,
+      "genre": "Roguelike",
+      "status": "active",
+      "rating": 4,
+      "note": "Just one more run. Every time."
+    },
+    {
+      "id": 4,
+      "title": "Hollow Knight",
+      "creator": "Team Cherry",
+      "year": 2017,
+      "genre": "Metroidvania",
+      "status": "active",
+      "rating": null,
+      "note": "Completely lost in Hallownest."
+    },
+    {
+      "id": 5,
+      "title": "Stardew Valley",
+      "creator": "ConcernedApe",
+      "year": 2016,
+      "genre": "Simulation",
+      "status": "done",
+      "rating": 5,
+      "note": "Grandpa would be proud of the farm."
+    },
+    {
+      "id": 6,
+      "title": "Celeste",
+      "creator": "Maddy Makes Games",
+      "year": 2018,
+      "genre": "Platformer",
+      "status": "done",
+      "rating": 5,
+      "note": "Chapter 9 is brutal and beautiful."
+    },
+    {
+      "id": 7,
+      "title": "Disco Elysium",
+      "creator": "ZA/UM",
+      "year": 2019,
+      "genre": "RPG",
+      "status": "want",
+      "rating": null,
+      "note": null
+    },
+    {
+      "id": 8,
+      "title": "Cyberpunk 2077",
+      "creator": "CD Projekt Red",
+      "year": 2020,
+      "genre": "Action RPG",
+      "status": "dropped",
+      "rating": 2,
+      "note": "Dropped at launch. Might retry post-patches."
+    },
+    {
+      "id": 9,
+      "title": "God of War Ragnarok",
+      "creator": "Santa Monica Studio",
+      "year": 2022,
+      "genre": "Action",
+      "status": "active",
+      "rating": null,
+      "note": "Kratos and Atreus, round two."
+    },
+    {
+      "id": 10,
+      "title": "Baldur's Gate 3",
+      "creator": "Larian Studios",
+      "year": 2023,
+      "genre": "RPG",
+      "status": "active",
+      "rating": 5,
+      "note": "Rolled a bard. No regrets."
+    },
+    {
+      "id": 11,
+      "title": "Portal 2",
+      "creator": "Valve",
+      "year": 2011,
+      "genre": "Puzzle",
+      "status": "done",
+      "rating": 5,
+      "note": "Still thinking with portals."
+    },
+    {
+      "id": 12,
+      "title": "Sekiro: Shadows Die Twice",
+      "creator": "FromSoftware",
+      "year": 2019,
+      "genre": "Action",
+      "status": "want",
+      "rating": null,
+      "note": null
+    },
+    {
+      "id": 13,
+      "title": "Ori and the Blind Forest",
+      "creator": "Moon Studios",
+      "year": 2015,
+      "genre": "Metroidvania",
+      "status": "want",
+      "rating": null,
+      "note": null
+    },
+    {
+      "id": 14,
+      "title": "Return of the Obra Dinn",
+      "creator": "Lucas Pope",
+      "year": 2018,
+      "genre": "Puzzle",
+      "status": "done",
+      "rating": 5,
+      "note": "A detective masterpiece in 1-bit."
+    },
+    {
+      "id": 15,
+      "title": "Death Stranding",
+      "creator": "Kojima Productions",
+      "year": 2019,
+      "genre": "Adventure",
+      "status": "dropped",
+      "rating": 3,
+      "note": "Too many deliveries, not enough patience."
+    },
+    {
+      "id": 16,
+      "title": "Outer Wilds",
+      "creator": "Mobius Digital",
+      "year": 2019,
+      "genre": "Adventure",
+      "status": "want",
+      "rating": null,
+      "note": null
+    },
+    {
+      "id": 17,
+      "title": "Cuphead",
+      "creator": "Studio MDHR",
+      "year": 2017,
+      "genre": "Platformer",
+      "status": "dropped",
+      "rating": 3,
+      "note": "Boss-rush burnout. Gorgeous, though."
+    },
+    {
+      "id": 18,
+      "title": "Red Dead Redemption 2",
+      "creator": "Rockstar Games",
+      "year": 2018,
+      "genre": "Action",
+      "status": "active",
+      "rating": 5,
+      "note": "Arthur Morgan deserved better."
+    },
+    {
+      "id": 19,
+      "title": "Slay the Spire",
+      "creator": "Mega Crit",
+      "year": 2019,
+      "genre": "Roguelike",
+      "status": "done",
+      "rating": 4,
+      "note": "Deckbuilding addiction, fully diagnosed."
+    },
+    {
+      "id": 20,
+      "title": "The Legend of Zelda: Tears of the Kingdom",
+      "creator": "Nintendo",
+      "year": 2023,
+      "genre": "Adventure",
+      "status": "active",
+      "rating": null,
+      "note": "Building contraptions instead of doing quests."
+    },
+    {
+      "id": 21,
+      "title": "Undertale",
+      "creator": "Toby Fox",
+      "year": 2015,
+      "genre": "RPG",
+      "status": "done",
+      "rating": 4,
+      "note": "Stayed determined the whole way through."
+    },
+    {
+      "id": 22,
+      "title": "Doom Eternal",
+      "creator": "id Software",
+      "year": 2020,
+      "genre": "Shooter",
+      "status": "want",
+      "rating": null,
+      "note": null
+    },
+    {
+      "id": 23,
+      "title": "Control",
+      "creator": "Remedy Entertainment",
+      "year": 2019,
+      "genre": "Action",
+      "status": "dropped",
+      "rating": 3,
+      "note": "Brutalist vibes, but I lost steam midway."
+    },
+    {
+      "id": 24,
+      "title": "Hi-Fi Rush",
+      "creator": "Tango Gameworks",
+      "year": 2023,
+      "genre": "Rhythm Action",
+      "status": "want",
+      "rating": null,
+      "note": null
+    }
+  ]
+}

@@ -5,12 +5,13 @@ import { isStatus, STATUS_LABELS } from '../types'
 import SearchBar from '../components/SearchBar'
 import ItemCard from '../components/ItemCard'
 import StateMessage from '../components/StateMessage'
+import { densityTokens, useUiStore } from '../store/uiStore'
 
-const gridClass = 'grid gap-4 sm:grid-cols-2 lg:grid-cols-3'
+const gridCols = 'grid sm:grid-cols-2 lg:grid-cols-3'
 
-function CatalogSkeleton() {
+function CatalogSkeleton({ gap }: { gap: string }) {
   return (
-    <div className={gridClass} aria-hidden>
+    <div className={`${gridCols} ${gap}`} aria-hidden>
       {Array.from({ length: 6 }).map((_, i) => (
         <div
           key={i}
@@ -29,6 +30,9 @@ export default function CatalogPage() {
   const q = searchParams.get('q') ?? ''
 
   const { data, isLoading, isError, error } = useItems()
+
+  const density = useUiStore((s) => s.density)
+  const gap = densityTokens[density].gridGap
 
   // A /list/:status with an unknown status is a dead end, not a filter.
   const unknownList = status !== undefined && !isStatus(status)
@@ -75,7 +79,7 @@ export default function CatalogPage() {
           detail="Try Want to Play, Playing, Finished, or Dropped."
         />
       ) : isLoading ? (
-        <CatalogSkeleton />
+        <CatalogSkeleton gap={gap} />
       ) : isError ? (
         <StateMessage
           tone="error"
@@ -98,7 +102,7 @@ export default function CatalogPage() {
           }
         />
       ) : (
-        <div className={gridClass}>
+        <div className={`${gridCols} ${gap}`}>
           {visible.map((item) => (
             <ItemCard key={item.id} item={item} />
           ))}

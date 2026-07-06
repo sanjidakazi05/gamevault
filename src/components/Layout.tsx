@@ -1,13 +1,12 @@
 import { useEffect } from 'react'
 import { Outlet } from 'react-router-dom'
 import NavBar from './NavBar'
-import { densityTokens, useUiStore } from '../store/uiStore'
+import { densityTokens, usePreferences } from '../store/uiStore'
 
 export default function Layout() {
-  // Primitive selectors — each returns a string, so the component only
-  // re-renders when that specific value changes.
-  const theme = useUiStore((s) => s.theme)
-  const density = useUiStore((s) => s.density)
+  // Object-slice selector guarded by useShallow (see usePreferences) — the
+  // layout needs both preferences together to theme and space the shell.
+  const { theme, density } = usePreferences()
 
   // Drive class-based dark mode by toggling `.dark` on <html>.
   useEffect(() => {

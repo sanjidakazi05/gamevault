@@ -21,9 +21,10 @@ dist-ssr
 .env.*
 !.env.example
 
-# Editor directories and files
+# Editor / tooling directories and files
 .vscode/*
 !.vscode/extensions.json
+.claude
 .idea
 .DS_Store
 *.suo

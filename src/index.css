@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+/* Class-based dark mode: toggling `.dark` on <html> (driven by the Zustand
+   store) flips every `dark:` utility. Tailwind v4 defaults to the
+   prefers-color-scheme media query, so we opt into the class strategy here. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}

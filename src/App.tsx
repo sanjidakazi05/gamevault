@@ -1,14 +1,22 @@
-// Baseline landing screen. Replaced by the router + pages in the next branch;
-// kept minimal here just to confirm Vite + Tailwind are wired correctly.
+import { Routes, Route } from 'react-router-dom'
+import Layout from './components/Layout'
+import CatalogPage from './pages/CatalogPage'
+import DetailPage from './pages/DetailPage'
+import AboutPage from './pages/AboutPage'
+import NotFoundPage from './pages/NotFoundPage'
+
 export default function App() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 text-slate-900">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold tracking-tight">🎮 GameVault</h1>
-        <p className="mt-2 text-slate-500">
-          Your personal video-game shelf. Setup in progress…
-        </p>
-      </div>
-    </div>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path="/" element={<CatalogPage />} />
+        <Route path="/list/:status" element={<CatalogPage />} />
+        <Route path="/items/:id" element={<DetailPage />} />
+        <Route path="/about" element={<AboutPage />} />
+        {/* Catch-all 404 — MUST stay last, or path="*" would swallow every
+            other route above it. */}
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   )
 }

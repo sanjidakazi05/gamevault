@@ -1,5 +1,6 @@
 import { Link, NavLink } from 'react-router-dom'
 import { STATUSES, STATUS_LABELS } from '../types'
+import { useUiStore } from '../store/uiStore'
 
 const linkBase =
   'rounded-md px-3 py-1.5 text-sm font-medium transition-colors'
@@ -9,6 +10,45 @@ function navClass({ isActive }: { isActive: boolean }) {
   return isActive
     ? `${linkBase} bg-violet-600 text-white shadow-sm`
     : `${linkBase} text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800`
+}
+
+const toggleBtn =
+  'rounded-md border border-slate-300 px-2.5 py-1.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800'
+
+function PreferenceToggles() {
+  // Primitive selectors + action selectors — no whole-store reads, no prop
+  // drilling. Any component that needs a preference reads it straight here.
+  const theme = useUiStore((s) => s.theme)
+  const density = useUiStore((s) => s.density)
+  const toggleTheme = useUiStore((s) => s.toggleTheme)
+  const setDensity = useUiStore((s) => s.setDensity)
+
+  return (
+    <div className="flex items-center gap-1.5">
+      <button
+        type="button"
+        onClick={toggleTheme}
+        className={toggleBtn}
+        aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
+        title={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
+      >
+        {theme === 'light' ? '🌙' : '☀️'}
+      </button>
+      <button
+        type="button"
+        onClick={() =>
+          setDensity(density === 'comfortable' ? 'compact' : 'comfortable')
+        }
+        className={toggleBtn}
+        aria-label={`Switch to ${
+          density === 'comfortable' ? 'compact' : 'comfortable'
+        } density`}
+        title="Toggle layout density"
+      >
+        {density === 'comfortable' ? 'Comfortable' : 'Compact'}
+      </button>
+    </div>
+  )
 }
 
 export default function NavBar() {
@@ -35,6 +75,8 @@ export default function NavBar() {
             About
           </NavLink>
         </div>
+
+        <PreferenceToggles />
       </nav>
     </header>
   )
